@@ -14,6 +14,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import extra_checks  # noqa: E402
+
 LEVELS = ["low", "medium", "high", "critical"]
 SKIP_DIRS = {
     ".git", "node_modules", "vendor", "venv", ".venv", "__pycache__", ".next",
@@ -175,7 +178,7 @@ class Scan:
         rel = os.path.relpath(full, self.root).replace(os.sep, "/")
         name = os.path.basename(full)
         ext = os.path.splitext(name)[1].lower()
-        if not (ext in TEXT or is_env(name) or name == "Dockerfile"):
+        if not (ext in TEXT or is_env(name) or name == "Dockerfile" or extra_checks.wanted(name, ext)):
             return
         try:
             if os.path.getsize(full) > MAX_BYTES:
@@ -222,6 +225,7 @@ class Scan:
                 self.add(rule, level, rel, n, problem, fix, sample)
         if ext == ".sql":
             self.sql(text, rel)
+        extra_checks.check_file(self, rel, name, ext, text)
 
     @staticmethod
     def mask(src):
@@ -244,6 +248,7 @@ class Scan:
             self.protected.add(clean(m.group(1)))
 
     def project(self):
+        extra_checks.check_project(self)
         supabase = os.path.isdir(os.path.join(self.root, "supabase")) or any(
             "supabase" in h["rule"] for h in self.hits.values())
         manifest = os.path.join(self.root, "package.json")
@@ -273,12 +278,12 @@ class Scan:
                          "Replace every key in it, remove it from git and add it to .gitignore")
 
     def run(self):
-        me = os.path.realpath(__file__)
+        mine = {os.path.realpath(__file__), os.path.realpath(extra_checks.__file__)}
         for folder, dirs, files in os.walk(self.root):
             dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
             for name in sorted(files):
                 full = os.path.join(folder, name)
-                if name in SKIP_FILES or os.path.islink(full) or os.path.realpath(full) == me:
+                if name in SKIP_FILES or os.path.islink(full) or os.path.realpath(full) in mine:
                     continue
                 self.file(full)
         self.project()
