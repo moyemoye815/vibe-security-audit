@@ -19,7 +19,13 @@ I made this Claude skill to catch the security holes and bugs that can wreck a w
 
 ## 1. Add the skill (pick one)
 
-**Claude app:** on this page, click **Code**, then **Download ZIP**. Upload the ZIP where you manage your skills in Claude. Some accounts don't allow this.
+**Claude app:**
+
+1. Turn on code execution in your Claude settings. Skills need it.
+2. On this page, click **Code**, then **Download ZIP**.
+3. Unzip it and rename the folder from `vibe-security-audit-main` to `vibe-security-audit`. The folder name has to match the skill name.
+4. Zip the renamed folder again.
+5. Go to [claude.ai/plugins](https://claude.ai/plugins), click **Add**, then **Upload plugin**, and pick your new ZIP. In older versions of the app, use **Customize > Skills** and the **+** button.
 
 **Claude Code on Windows (PowerShell):**
 
