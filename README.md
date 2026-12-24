@@ -13,6 +13,10 @@ I made this Claude skill to catch the security holes and bugs that can wreck a w
 | Injection | SQL, commands, XSS, unsafe uploads, server-side request forgery |
 | Accounts | Weak password storage, unverified tokens, no rate limits |
 | AI features | Prompt injection, strangers running up your AI bill |
+| Poisoned projects | Hidden files that run malware when an AI coding tool opens the project |
+| Outdated frameworks | Next.js and React versions with known critical holes |
+| Package attacks | Hijacked npm packages, risky GitHub Actions |
+| Failing open | Checks that let people in when something breaks, reversed login checks |
 | Bugs | Lost data, double orders, fake success messages, broken deploys |
 
 # How to use it
