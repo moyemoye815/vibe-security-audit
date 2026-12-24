@@ -1,6 +1,6 @@
 # Vibe Security Audit
 
-A Claude skill that checks web apps and websites for serious security holes and bugs, explains them in plain words, and helps fix them. Made for vibe-coded apps (Lovable, Bolt, v0, Cursor, Replit, Claude), and works on normal ones too.
+I made this Claude skill to catch the security holes and bugs that can wreck a web app before someone else finds them. It checks your code, explains every problem in plain words, and helps fix it. It's built for vibe-coded apps (Lovable, Bolt, v0, Cursor, Replit, Claude), and works on normal ones too.
 
 ## What it looks for
 
@@ -86,3 +86,7 @@ On Mac or Linux, use `python3`. It exits with 1 when it finds critical or high l
 - Use it only on projects you own or have permission to test.
 - Scanner hits are leads, and some will be false alarms. The full audit has Claude confirm each one and look for problems the scanner misses.
 - No audit finds everything. If you handle payments, health data or many users, also get a professional review.
+
+---
+
+Made by [moyemoye815](https://github.com/moyemoye815)
