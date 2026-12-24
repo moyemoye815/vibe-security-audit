@@ -19,6 +19,10 @@ AI-written code usually looks finished and works in the demo. What goes missing 
 
 ## Workflow
 
+### 0. Check the project isn't booby-trapped
+
+Before anything else, look for files that run code or give AI tools orders when a project is opened: section 0 of `references/new-threats-2026.md`. The scanner checks these too.
+
 ### 1. Map the app
 
 Read the manifest, config, routes, database schema and auth setup. Note:
@@ -40,7 +44,7 @@ If the project's tools are available, also run its dependency audit (`npm audit`
 
 ### 3. Review by hand
 
-Read `references/security-checks.md` and work through every section that applies. Go in this order, since it follows damage:
+Read `references/security-checks.md` and work through every section that applies. Then do the same with `references/new-threats-2026.md`, which covers recent framework holes, package worms, build pipelines and AI agents. If you can search the web, check the main framework and packages for newer advisories. Go in this order, since it follows damage:
 
 1. Leaked secrets
 2. Open database (Supabase, Firebase and similar)
